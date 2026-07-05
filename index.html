@@ -837,11 +837,10 @@
   //   { type:"video", youtubeId:"VIDEO_ID", caption:"Description" }
 
   const GALLERY_ITEMS = [
-    // Jun 15
-    { type:"photo", src:"https://lh3.googleusercontent.com/d/1IPrOeuk6IjaLt7nmoWv3OWUDEjo3W5UC", caption:"Coaching session", date:"Jun 15, 2026" },
-    // Jun 16
-    { type:"photo", src:"https://lh3.googleusercontent.com/d/1UH3EQli47sv-CgV-TAJP6SjzKJKT4Lpg", caption:"Coaching session", date:"Jun 16, 2026" },
-    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_6888.MOV", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot1.png", caption:"Coaching session", date:"Jun 16, 2026" },
+    // Jun 15–16
+    { type:"photo", src:"https://lh3.googleusercontent.com/d/1IPrOeuk6IjaLt7nmoWv3OWUDEjo3W5UC", caption:"Coaching session", date:"Jun 15, 2026", group:"Jun 15–16, 2026" },
+    { type:"photo", src:"https://lh3.googleusercontent.com/d/1UH3EQli47sv-CgV-TAJP6SjzKJKT4Lpg", caption:"Coaching session", date:"Jun 16, 2026", group:"Jun 15–16, 2026" },
+    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_6888.MOV", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot1.png", caption:"Coaching session", date:"Jun 16, 2026", group:"Jun 15–16, 2026" },
     // Jun 25
     { type:"photo", src:"https://lh3.googleusercontent.com/d/1FduVBAVMeTbNmDhILx2xBBnq_9bDd_ff", caption:"Coaching session", date:"Jun 25, 2026" },
     { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7041.MOV", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot2.png", caption:"Coaching session", date:"Jun 25, 2026" },
@@ -862,18 +861,18 @@
       return;
     }
 
-    // Group items by date
+    // Group items by group > date
     const groups = [];
     const seen = {};
     items.forEach(item => {
-      const d = item.date || '';
-      if (!seen[d]) { seen[d] = true; groups.push({ date: d, items: [] }); }
+      const key = item.group || item.date || '';
+      if (!seen[key]) { seen[key] = true; groups.push({ label: key, items: [] }); }
       groups[groups.length - 1].items.push(item);
     });
 
     grid.innerHTML = groups.map(group => {
-      const header = group.date
-        ? `<div style="grid-column:1/-1;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--cyan);padding:8px 0 4px;border-bottom:1px solid rgba(0,180,216,0.2);margin-bottom:4px;">${group.date}</div>`
+      const header = group.label
+        ? `<div style="grid-column:1/-1;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--cyan);padding:8px 0 4px;border-bottom:1px solid rgba(0,180,216,0.2);margin-bottom:4px;">${group.label}</div>`
         : '';
       const cards = group.items.map((item) => {
         const globalIndex = GALLERY_ITEMS.indexOf(item);
