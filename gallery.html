@@ -49,6 +49,8 @@
   .galaxy-filter:hover { border-color: rgba(255,255,255,0.35); color: var(--white); }
   .galaxy-filter.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,180,216,0.08); }
   .galaxy-filter[data-filter="video"].active { border-color: var(--gold); color: var(--gold); background: rgba(244,197,66,0.08); }
+  .galaxy-filter[data-filter="2026"] { border-color: rgba(244,197,66,0.4); color: rgba(244,197,66,0.6); }
+  .galaxy-filter[data-filter="2026"].active { border-color: var(--gold); color: var(--gold); background: rgba(244,197,66,0.08); }
 
   .gallery-body { padding: 32px 8vw 80px; }
 
@@ -141,6 +143,7 @@
   <button class="galaxy-filter active" data-filter="all">All</button>
   <button class="galaxy-filter" data-filter="photo">Photos</button>
   <button class="galaxy-filter" data-filter="video">Videos</button>
+  <button class="galaxy-filter" data-filter="2026" style="border-color:rgba(244,197,66,0.4);color:rgba(244,197,66,0.6);">2026</button>
 </div>
 
 <div class="gallery-body">
@@ -164,24 +167,30 @@
 <script>
   const GALLERY_ITEMS = [
     // Jun 15
-    { type:"photo", src:"https://lh3.googleusercontent.com/d/1IPrOeuk6IjaLt7nmoWv3OWUDEjo3W5UC", caption:"Coaching session", date:"Jun 15, 2026" },
+    { type:"photo", src:"https://lh3.googleusercontent.com/d/1IPrOeuk6IjaLt7nmoWv3OWUDEjo3W5UC", caption:"Coaching session", date:"Jun 15, 2026", year:"2026" },
     // Jun 16
-    { type:"photo", src:"https://lh3.googleusercontent.com/d/1UH3EQli47sv-CgV-TAJP6SjzKJKT4Lpg", caption:"Coaching session", date:"Jun 16, 2026" },
-    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_6888.MOV", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot1.png", caption:"Coaching session", date:"Jun 16, 2026" },
+    { type:"photo", src:"https://lh3.googleusercontent.com/d/1UH3EQli47sv-CgV-TAJP6SjzKJKT4Lpg", caption:"Coaching session", date:"Jun 16, 2026", year:"2026" },
+    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_6888.MOV", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot1.png", caption:"Coaching session", date:"Jun 16, 2026", year:"2026" },
     // Jun 25
-    { type:"photo", src:"https://lh3.googleusercontent.com/d/1FduVBAVMeTbNmDhILx2xBBnq_9bDd_ff", caption:"Coaching session", date:"Jun 25, 2026" },
-    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7041.MOV", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot2.png", caption:"Coaching session", date:"Jun 25, 2026" },
-    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7039%202.mov", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot3.png", caption:"Coaching session", date:"Jun 25, 2026" },
+    { type:"photo", src:"https://lh3.googleusercontent.com/d/1FduVBAVMeTbNmDhILx2xBBnq_9bDd_ff", caption:"Coaching session", date:"Jun 25, 2026", year:"2026" },
+    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7041.MOV", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot2.png", caption:"Coaching session", date:"Jun 25, 2026", year:"2026" },
+    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7039%202.mov", poster:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/screenshot3.png", caption:"Coaching session", date:"Jun 25, 2026", year:"2026" },
     // Jul 3
-    { type:"photo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7205.png", caption:"Coaching session", date:"Jul 3, 2026" },
-    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7211.MOV", caption:"Coaching session", date:"Jul 3, 2026" },
+    { type:"photo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7205.png", caption:"Coaching session", date:"Jul 3, 2026", year:"2026" },
+    { type:"rawvideo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7211.MOV", caption:"Coaching session", date:"Jul 3, 2026", year:"2026" },
+    // Jul 5
+    { type:"photo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7258.png", caption:"Coaching session", date:"Jul 5, 2026", year:"2026" },
+    { type:"photo", src:"https://raw.githubusercontent.com/potentialwjy/rachelwang/main/IMG_7260.png", caption:"Coaching session", date:"Jul 5, 2026", year:"2026" },
   ];
 
   let activeFilter = 'all';
 
   function buildGallery(filter) {
     const grid = document.getElementById('galaxy-grid');
-    const items = filter === 'all' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(i => filter === 'video' ? (i.type === 'video' || i.type === 'rawvideo') : i.type === filter);
+    const items = filter === 'all' ? GALLERY_ITEMS
+      : filter === 'photo' ? GALLERY_ITEMS.filter(i => i.type === 'photo')
+      : filter === 'video' ? GALLERY_ITEMS.filter(i => i.type === 'video' || i.type === 'rawvideo')
+      : GALLERY_ITEMS.filter(i => i.year === filter);
 
     if (!items.length) {
       grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:64px 24px;color:rgba(248,250,255,0.3);font-size:15px;border:1px dashed rgba(255,255,255,0.1);border-radius:10px;">
